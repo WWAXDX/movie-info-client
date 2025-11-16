@@ -1,0 +1,78 @@
+<!-- Falling Movie Posters Background -->
+<div class="falling-posters-bg"></div>
+
+<div class="main-content">
+  <div class="container py-2">
+    <h1 class="text-light text-center mb-2">Series & Movie Finder</h1>
+
+    <!-- Search -->
+    <div class="d-flex justify-content-center mb-4">
+      <input type="text" class="form-control w-50 bg-dark text-light border-secondary"
+             placeholder="Enter movie name..." [(ngModel)]="query">
+      <button class="btn btn-primary ms-2" (click)="search()">Search</button>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="alert alert-danger text-center w-50 mx-auto">
+      {{ error }}
+    </div>
+
+    <!-- Movie Card -->
+    <div *ngIf="movie" class="card bg-dark text-light border-secondary shadow-lg w-75 mx-auto">
+      <div class="row g-0">
+        <!-- Poster -->
+        <div class="col-md-4">
+          <img [src]="movie.poster" class="img-fluid rounded-start h-100" [alt]="movie.title" style="object-fit: cover;">
+        </div>
+
+        <!-- Info -->
+        <div class="col-md-8">
+          <div class="card-body">
+            <h2 class="card-title mb-3">{{ movie.title }}</h2>
+
+            <div class="mb-3">
+              <span class="badge bg-secondary me-2">{{ movie.year }}</span>
+              <span class="badge bg-warning text-dark me-2">{{ movie.rated }}</span>
+              <span class="badge bg-info text-dark">{{ movie.runtime }}</span>
+            </div>
+
+            <p class="mb-2"><strong>🎭 Genre:</strong> <span class="text-info">{{ movie.genre }}</span></p>
+            <p class="mb-2"><strong>📅 Released:</strong> {{ movie.released }}</p>
+            <p class="mb-2"><strong>✍️ Writer:</strong> {{ movie.writer }}</p>
+            <p class="mb-2"><strong>🌍 Country:</strong> {{ movie.country }}</p>
+            <p class="mb-2"><strong>⭐ IMDb Rating:</strong> <span class="text-warning">{{ movie.imdbRating }}/10</span></p>
+
+            <div class="alert mb-3 text-white" role="alert" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+              <strong>🏆 Awards:</strong> {{ movie.awards }}
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="mt-3">
+              <h5 class="text-muted mb-2">Plot</h5>
+              <p>{{ movie.plot }}</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 150px; margin: 50px 0;"></div>
+
+    <div class="py-5 footer-section">
+      <div class="text-center text-muted">
+        <h5>🎬 Discover Your Next Favorite Movie</h5>
+        <p class="mt-3">Use the search above to find information about any movie or TV series</p>
+        <div class="mt-4">
+          <small class="text-secondary footer-text">
+            ★ Powered by OMDB API ★<br>
+            Real-time movie data and ratings
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 200px; margin-bottom: 100px;"></div>
+  </div>
+</div>

@@ -1,0 +1,217 @@
+/* Reset and Base Styling */
+html, body {
+  background: #1a1a2e;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: scroll !important;
+  height: 100% !important;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Falling Movie Posters Background */
+.falling-posters-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.poster-rain {
+  position: absolute;
+  width: 60px;
+  height: 90px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  opacity: 0.4; 
+  animation: fall linear infinite;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  top: -100px; 
+  pointer-events: none;
+}
+
+/* Left side posters */
+.poster-rain.left {
+  animation-name: fall-left;
+}
+
+/* Right side posters */
+.poster-rain.right {
+  animation-name: fall-right;
+}
+
+/* Simple falling animation for left side */
+@keyframes fall-left {
+  0% {
+    transform: translateY(-120px) translateX(-10px) rotate(-5deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.7;
+  }
+  95% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(calc(100vh + 120px)) translateX(10px) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* Simple falling animation for right side */
+@keyframes fall-right {
+  0% {
+    transform: translateY(-120px) translateX(10px) rotate(5deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.7;
+  }
+  95% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(calc(100vh + 120px)) translateX(-10px) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+/* Main content container */
+.main-content {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  padding: 5px; /* تقليل البادينغ أكثر */
+  padding-top: 10px; /* رفع المحتوى للأعلى أكثر */
+  min-height: 100vh;
+}
+
+/* Container adjustments */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 5px !important; /* رفع المحتوى أكثر */
+}
+
+/* Title styling */
+h1 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 0.5rem !important; /* تقليل المسافة تحت العنوان أكثر */
+  margin-top: 0px !important; /* رفع العنوان للأعلى تماماً */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Search section styling */
+.d-flex.justify-content-center {
+  margin-bottom: 1rem !important; /* تقليل المسافة تحت البحث أكثر */
+  margin-top: 0px !important; /* رفع حقل البحث */
+}
+
+/* Card styling */
+.card {
+  background: rgba(30, 30, 30, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 50px !important;
+  margin-top: 20px !important; /* رفع البطاقة */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* تحسين قابلية القراءة */
+.card-body {
+  padding: 2rem !important;
+  line-height: 1.6;
+}
+
+.card-title {
+  font-size: 1.8rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Input styling */
+.form-control {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.form-control:focus {
+  background: rgba(0, 0, 0, 0.8);
+  border-color: #007bff;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Button styling */
+.btn-primary {
+  background: #007bff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Alert styling */
+.alert {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid #dc3545;
+  backdrop-filter: blur(5px);
+}
+
+/* Badge styling */
+.badge {
+  backdrop-filter: blur(2px);
+}
+
+.text-secondary {
+  color: #adb5bd !important;
+  z-index: 100 !important;
+  position: relative !important;
+}
+
+.footer-section {
+  position: relative !important;
+  z-index: 50 !important;
+  background: transparent !important;
+  border-radius: 10px;
+  margin: 20px !important;
+  padding: 40px !important;
+  border: none;
+  box-shadow: none;
+  color: #ffffff !important;
+}
+
+.footer-section h5,
+.footer-section p,
+.footer-section small,
+.footer-section .text-muted {
+  color: #ffffff !important;
+}
+
+.footer-text {
+  font-size: 14px !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+
+body {
+  min-height: 200vh !important;
+  padding-bottom: 300px !important;
+}
